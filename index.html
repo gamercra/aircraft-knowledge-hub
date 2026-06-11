@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aircraft Knowledge Hub</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #0a192f; color: #ccd6f6; }
+        header { background: #1e3a8a; padding: 2rem; text-align: center; }
+        h1 { margin: 0; }
+        nav { background: #112240; padding: 1rem; }
+        nav a { color: #64ffda; margin: 0 1rem; text-decoration: none; }
+        .hero { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://source.unsplash.com/random/1600x900/?airplane') center/cover; height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .card { background: #112240; border-radius: 8px; padding: 1.5rem; margin: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.3); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-10px); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        footer { text-align: center; padding: 2rem; background: #0a192f; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>✈️ Aircraft Knowledge Hub</h1>
+        <p>Learn about every type of aircraft</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#explore">Explore</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <div>
+            <h2>Discover the Skies</h2>
+            <p>From ancient gliders to modern fighter jets — explore them all</p>
+            <a href="#categories" style="background:#64ffda; color:#0a192f; padding:1rem 2rem; text-decoration:none; border-radius:5px; font-weight:bold;">Start Learning</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 id="categories">Main Aircraft Categories</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Fixed-Wing Airplanes</h3>
+                <p>Commercial jets, private planes, fighters, and more.</p>
+                <a href="#">Learn more →</a>
+            </div>
+            <div class="card">
+                <h3>Rotorcraft (Helicopters)</h3>
+                <p>Helicopters, gyrocopters, and tiltrotors.</p>
+                <a href="#">Learn more →</a>
+            </div>
+            <div class="card">
+                <h3>Lighter-Than-Air</h3>
+                <p>Balloons, airships, and blimps.</p>
+                <a href="#">Learn more →</a>
+            </div>
+            <div class="card">
+                <h3>Military Aircraft</h3>
+                <p>Fighters, bombers, transport, and drones.</p>
+                <a href="#">Learn more →</a>
+            </div>
+        </div>
+
+        <h2 id="explore">Featured Aircraft</h2>
+        <div class="grid">
+            <!-- Will add more later -->
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Aircraft Knowledge Hub • Built with ❤️ for aviation enthusiasts</p>
+        <p><a href="https://github.com/gamercra/aircraft-knowledge-hub" style="color:#64ffda;">GitHub Repo</a></p>
+    </footer>
+</body>
+</html>
