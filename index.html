@@ -3,76 +3,205 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aircraft Knowledge Hub</title>
+    <title>Aircraft Knowledge Hub ✈️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #0a192f; color: #ccd6f6; }
-        header { background: #1e3a8a; padding: 2rem; text-align: center; }
-        h1 { margin: 0; }
-        nav { background: #112240; padding: 1rem; }
-        nav a { color: #64ffda; margin: 0 1rem; text-decoration: none; }
-        .hero { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://source.unsplash.com/random/1600x900/?airplane') center/cover; height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
-        .card { background: #112240; border-radius: 8px; padding: 1.5rem; margin: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.3); transition: transform 0.3s; }
-        .card:hover { transform: translateY(-10px); }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-        footer { text-align: center; padding: 2rem; background: #0a192f; }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .title-font { font-family: 'Space Grotesk', sans-serif; }
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('https://source.unsplash.com/random/1920x1080/?fighter-jet') center/cover no-repeat;
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #22d3ee;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover:after {
+            width: 100%;
+        }
     </style>
 </head>
-<body>
-    <header>
-        <h1>✈️ Aircraft Knowledge Hub</h1>
-        <p>Learn about every type of aircraft</p>
-    </header>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#categories">Categories</a>
-        <a href="#explore">Explore</a>
-        <a href="#about">About</a>
+<body class="bg-slate-950 text-slate-200">
+    <!-- Navbar -->
+    <nav class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-cyan-500 rounded-full flex items-center justify-center text-2xl">✈️</div>
+                <h1 class="text-2xl font-bold title-font tracking-tight">Aircraft Hub</h1>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#home" class="nav-link text-slate-300 hover:text-white">Home</a>
+                <a href="#categories" class="nav-link text-slate-300 hover:text-white">Categories</a>
+                <a href="#aircraft" class="nav-link text-slate-300 hover:text-white">Aircraft Database</a>
+                <a href="#quiz" class="nav-link text-slate-300 hover:text-white">Knowledge Quiz</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <input type="text" id="searchInput" placeholder="Search aircraft..." 
+                       class="bg-slate-800 border border-slate-700 rounded-full px-5 py-2 text-sm focus:outline-none focus:border-cyan-400 w-64 hidden lg:block">
+            </div>
+        </div>
     </nav>
 
-    <section class="hero" id="home">
-        <div>
-            <h2>Discover the Skies</h2>
-            <p>From ancient gliders to modern fighter jets — explore them all</p>
-            <a href="#categories" style="background:#64ffda; color:#0a192f; padding:1rem 2rem; text-decoration:none; border-radius:5px; font-weight:bold;">Start Learning</a>
+    <!-- Hero -->
+    <section id="home" class="hero-bg h-screen flex items-center justify-center text-center relative">
+        <div class="max-w-4xl mx-auto px-6 z-10">
+            <h2 class="text-6xl md:text-7xl font-bold title-font mb-6 tracking-tighter">Master the Skies</h2>
+            <p class="text-xl md:text-2xl text-slate-300 mb-10 max-w-2xl mx-auto">Your complete guide to every type of aircraft — from passenger jets to supersonic fighters and beyond.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#aircraft" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-10 py-4 rounded-2xl text-lg inline-flex items-center justify-center gap-3 transition-all">
+                    <i class="fas fa-plane"></i> Explore Aircraft
+                </a>
+                <a href="#categories" class="border border-slate-400 hover:bg-white/10 font-medium px-8 py-4 rounded-2xl text-lg transition-all">
+                    Browse Categories
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-4xl"></i>
         </div>
     </section>
 
-    <div class="container">
-        <h2 id="categories">Main Aircraft Categories</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>Fixed-Wing Airplanes</h3>
-                <p>Commercial jets, private planes, fighters, and more.</p>
-                <a href="#">Learn more →</a>
+    <!-- Categories -->
+    <section id="categories" class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="inline-block px-4 py-1 bg-cyan-500/10 text-cyan-400 text-sm font-medium rounded-full mb-4">CATEGORIES</span>
+                <h2 class="text-5xl font-bold title-font">Aircraft Types</h2>
+                <p class="mt-4 text-slate-400 max-w-md mx-auto">Every major category of flying machines</p>
             </div>
-            <div class="card">
-                <h3>Rotorcraft (Helicopters)</h3>
-                <p>Helicopters, gyrocopters, and tiltrotors.</p>
-                <a href="#">Learn more →</a>
-            </div>
-            <div class="card">
-                <h3>Lighter-Than-Air</h3>
-                <p>Balloons, airships, and blimps.</p>
-                <a href="#">Learn more →</a>
-            </div>
-            <div class="card">
-                <h3>Military Aircraft</h3>
-                <p>Fighters, bombers, transport, and drones.</p>
-                <a href="#">Learn more →</a>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-slate-800 rounded-3xl overflow-hidden card-hover group">
+                    <div class="h-64 bg-[url('https://source.unsplash.com/random/600x400/?commercial-airplane')] bg-cover"></div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-3">Commercial Airliners</h3>
+                        <p class="text-slate-400 mb-6">Boeing 737, Airbus A380, and more. The workhorses of global travel.</p>
+                        <div class="text-cyan-400 text-sm font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
+                            Learn more <span class="text-xl">→</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 rounded-3xl overflow-hidden card-hover group">
+                    <div class="h-64 bg-[url('https://source.unsplash.com/random/600x400/?fighter-jet')] bg-cover"></div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-3">Military Fighters</h3>
+                        <p class="text-slate-400 mb-6">F-16, F-35, Su-57 — the kings of aerial combat.</p>
+                        <div class="text-cyan-400 text-sm font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
+                            Learn more <span class="text-xl">→</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 rounded-3xl overflow-hidden card-hover group">
+                    <div class="h-64 bg-[url('https://source.unsplash.com/random/600x400/?helicopter')] bg-cover"></div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-3">Helicopters & Rotorcraft</h3>
+                        <p class="text-slate-400 mb-6">AH-64 Apache, Bell 407, Chinook, and tiltrotors.</p>
+                        <div class="text-cyan-400 text-sm font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
+                            Learn more <span class="text-xl">→</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 rounded-3xl overflow-hidden card-hover group">
+                    <div class="h-64 bg-[url('https://source.unsplash.com/random/600x400/?private-jet')] bg-cover"></div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-3">General Aviation</h3>
+                        <p class="text-slate-400 mb-6">Cessna, Piper, business jets, and light sport aircraft.</p>
+                        <div class="text-cyan-400 text-sm font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
+                            Learn more <span class="text-xl">→</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
+    </section>
 
-        <h2 id="explore">Featured Aircraft</h2>
-        <div class="grid">
-            <!-- Will add more later -->
+    <!-- Aircraft Database -->
+    <section id="aircraft" class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <span class="text-cyan-400 font-medium">DATABASE</span>
+                    <h2 class="text-5xl font-bold title-font">Featured Aircraft</h2>
+                </div>
+                <div class="text-slate-400">Click cards for more info</div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="aircraftGrid">
+                <!-- JS populated -->
+            </div>
         </div>
-    </div>
+    </section>
 
-    <footer>
-        <p>&copy; 2026 Aircraft Knowledge Hub • Built with ❤️ for aviation enthusiasts</p>
-        <p><a href="https://github.com/gamercra/aircraft-knowledge-hub" style="color:#64ffda;">GitHub Repo</a></p>
+    <script>
+        const aircraftData = [
+            { name: "Boeing 747-400", type: "Commercial", image: "https://picsum.photos/id/1015/600/400", spec: "Max Speed: 920 km/h • Range: 13,450 km • Passengers: 416", desc: "The legendary Queen of the Skies." },
+            { name: "F-16 Fighting Falcon", type: "Fighter", image: "https://picsum.photos/id/1016/600/400", spec: "Max Speed: Mach 2+ • Ceiling: 15,240 m", desc: "Versatile multirole fighter jet." },
+            { name: "AH-64 Apache", type: "Helicopter", image: "https://picsum.photos/id/133/600/400", spec: "Max Speed: 293 km/h • Weapons: 30mm chain gun + missiles", desc: "Advanced attack helicopter." },
+            { name: "Cessna 172", type: "General Aviation", image: "https://picsum.photos/id/201/600/400", spec: "Max Speed: 302 km/h • Range: 1,280 km", desc: "Most produced aircraft ever." },
+            { name: "Airbus A380", type: "Commercial", image: "https://picsum.photos/id/870/600/400", spec: "Max Speed: 945 km/h • Passengers: up to 853", desc: "World's largest passenger airliner." },
+            { name: "CH-47 Chinook", type: "Helicopter", image: "https://picsum.photos/id/1018/600/400", spec: "Max Speed: 315 km/h • Heavy lift capacity", desc: "Tandem-rotor heavy-lift helicopter." }
+        ];
+
+        function renderAircraft(filteredData = aircraftData) {
+            const grid = document.getElementById('aircraftGrid');
+            grid.innerHTML = filteredData.map(plane => `
+                <div onclick="showDetails('${plane.name}')" class="bg-slate-800 rounded-3xl overflow-hidden card-hover cursor-pointer">
+                    <img src="${plane.image}" class="w-full h-56 object-cover">
+                    <div class="p-7">
+                        <div class="flex justify-between mb-2">
+                            <h3 class="text-xl font-semibold">${plane.name}</h3>
+                            <span class="px-3 py-1 text-xs rounded-full bg-cyan-900 text-cyan-300">${plane.type}</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-4 line-clamp-2">${plane.desc}</p>
+                        <p class="text-cyan-400 text-xs font-mono">${plane.spec}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showDetails(name) {
+            const plane = aircraftData.find(p => p.name === name);
+            if (plane) {
+                alert(`\n${plane.name}\n\n${plane.desc}\n\nSpecifications:\n${plane.spec}\n\nMore detailed data (engines, history, variants) can be added easily!`);
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('keyup', function(e) {
+            const term = e.target.value.toLowerCase();
+            const filtered = aircraftData.filter(a => 
+                a.name.toLowerCase().includes(term) || a.type.toLowerCase().includes(term)
+            );
+            renderAircraft(filtered);
+        });
+
+        window.onload = () => renderAircraft();
+    </script>
+
+    <footer class="bg-black py-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 text-center text-slate-500">
+            <p>© 2026 Aircraft Knowledge Hub • All aircraft data for educational purposes</p>
+            <a href="https://github.com/gamercra/aircraft-knowledge-hub" target="_blank" class="inline-block mt-4 hover:text-cyan-400">GitHub Repository</a>
+        </div>
     </footer>
 </body>
 </html>
